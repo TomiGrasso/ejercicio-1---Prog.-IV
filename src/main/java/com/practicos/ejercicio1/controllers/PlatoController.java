@@ -1,10 +1,7 @@
 package com.practicos.ejercicio1.controllers;
 
 import com.practicos.ejercicio1.models.Plato;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -17,11 +14,22 @@ public class PlatoController {
 
     @GetMapping
     public List<Plato> obtenerPlatos(){
-        return null;
+        return platos;
     }
 
     @GetMapping("/{nroPlato}")
-    public String obtenerPlatoPorNro(@PathVariable Long nroPlato){
+    public Plato obtenerPlatoPorNro(@PathVariable Long nroPlato) {
+        for (Plato p : platos) {
+            if (p.getNroPlato().equals(nroPlato)) {
+                return p;
+            }
+        }
         return null;
+    }
+
+    @PostMapping
+    public Plato agregarPlato(@RequestBody Plato plato){
+        platos.add(plato);
+        return plato;
     }
 }
