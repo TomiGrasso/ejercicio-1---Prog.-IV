@@ -2,7 +2,7 @@ package com.practicos.ejercicio1.models;
 
 public class Plato {
 
-    private int nroPlato;
+    private Long nroPlato;
     private String nombre;
     private double precio;
     private String descripcion;
@@ -10,18 +10,18 @@ public class Plato {
     public Plato() {
     }
 
-    public Plato(int nroPlato, String nombre, double precio, String descripcion) {
+    public Plato(Long nroPlato, String nombre, double precio, String descripcion) {
         this.nroPlato = nroPlato;
         this.nombre = nombre;
         this.precio = precio;
         this.descripcion = descripcion;
     }
 
-    public int getNroPlato() {
+    public Long getNroPlato() {
         return nroPlato;
     }
 
-    public void setNroPlato(int nroPlato) {
+    public void setNroPlato(Long nroPlato) {
         this.nroPlato = nroPlato;
     }
 
